@@ -443,7 +443,7 @@ class JobMatrix {
 
 typealias Step = AbstractStep | SimpleStepName | OrbStep
 
-typealias SimpleStepName = "checkout" | "setup_remote_docker" | "add_ssh_keyes" | String
+typealias SimpleStepName = "checkout" | "setup_remote_docker" | "add_ssh_keys" | String
 
 abstract class AbstractStep {
   hidden fixed __name__: String
@@ -603,7 +603,7 @@ class AttachWorkspaceStep extends AbstractStep {
 /// conditions (determined at config-compile time) that are checked before a workflow runs.
 /// See the [Conditional Steps section of the Reusing Config](https://circleci.com/docs/reusing-config/#defining-conditional-steps)
 /// document for more details.
-class WhenStep {
+class WhenStep extends AbstractStep {
   hidden fixed __name__ = "when"
 
   /// The logic statement that determines whether to execute.
@@ -620,7 +620,7 @@ class WhenStep {
 /// conditions (determined at config-compile time) that are checked before a workflow runs.
 /// See the [Conditional Steps section of the Reusing Config](https://circleci.com/docs/reusing-config/#defining-conditional-steps)
 /// document for more details.
-class UnlessStep {
+class UnlessStep extends AbstractStep {
   hidden fixed __name__ = "unless"
 
   /// The logic statement that determines whether to execute.

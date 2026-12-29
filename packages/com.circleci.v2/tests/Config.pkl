@@ -17,7 +17,39 @@ module com.circleci.v2.tests.Config
 
 amends "pkl:test"
 
+import "../Config.pkl"
+
 local allExamples = import*("../examples/*.pkl")
+
+facts {
+  ["conditional steps can be used in a job"] {
+    local text =
+      new Config {
+        jobs {
+          ["test"] {
+            docker {
+              new { image = "node:current-alpine" }
+            }
+            steps {
+              new Config.WhenStep {
+                condition = true
+                steps { "checkout" }
+              }
+              new Config.UnlessStep {
+                condition = false
+                steps { "checkout" }
+              }
+            }
+          }
+        }
+      }
+        .output
+        .text
+
+    text.contains("- when:")
+    text.contains("- unless:")
+  }
+}
 
 examples {
   for (example in allExamples.keys) {
